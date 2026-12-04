@@ -1,8 +1,8 @@
 """노트북이 가져와 씁니다. 이 파일은 고치지 않습니다.
 
-10일차 제공 도구의 본문: 기업 공시 읽기, 마감일까지 남은 날 계산, 공고 번호로 공고 찾기입니다.
+10일차 제공 도구 함수: 기업 공시 읽기, 마감일까지 남은 날 계산, 공고 번호로 공고 찾기입니다.
 
-- 안에서 일어나는 실패(없는 기업, 틀린 마감일)는 예외를 던지지 않고 안내 문장으로 돌려줍니다.
+- 이 함수들에서 생기는 실패(없는 기업, 틀린 마감일)는 예외를 던지지 않고 안내 문장으로 돌려줍니다.
 - DISCLOSURES_PATH 는 읽을 공시 파일, TODAY 는 기준 날짜(None 이면 오늘), POSTINGS 는 번호를 붙인 공고 목록입니다.
 """
 
@@ -35,7 +35,7 @@ def dday_text(deadline):
     if year < 1 or not 1 <= month <= 12 or not 1 <= day <= calendar.monthrange(year, month)[1]:
         return "존재하지 않는 날짜입니다. 마감일 확인이 필요합니다."
     due = date(year, month, day)
-    left = (due - (TODAY or date.today())).days  # 마감일에서 오늘을 뺀 날수입니다
+    left = (due - (TODAY or date.today())).days  # 마감일에서 기준 날짜를 뺀 날수입니다
     if left == 0:
         return f"D-DAY (마감일 {due.isoformat()})"
     if left > 0:

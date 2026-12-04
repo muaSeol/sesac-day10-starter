@@ -65,7 +65,7 @@ def chunk_ids(chunks):
     for chunk in chunks:
         meta = chunk.metadata
         key = "|".join([str(meta.get("company")), str(meta.get("doc_type")), str(meta.get("page")), str(meta.get("id")), chunk.page_content])
-        ids.append(str(uuid.uuid5(uuid.NAMESPACE_URL, key)))  # 같은 글에서는 항상 같은 uuid5가 나옵니다
+        ids.append(str(uuid.uuid5(uuid.NAMESPACE_URL, key)))  # 글과 메타데이터가 같으면 항상 같은 uuid5가 나옵니다
     return ids
 
 
