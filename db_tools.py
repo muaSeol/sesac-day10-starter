@@ -2,7 +2,7 @@
 
 노트북에서 가져와 사용합니다. 이 파일은 고치지 않습니다.
 
-- 연결 문자열은 .env의 SUPABASE_DB_URL에서 읽습니다. 연결 문자열에는 비밀번호가 들어 있어 노트북과 README에 적지 않습니다.
+- DB 접속 주소는 .env의 SUPABASE_DB_URL에서 읽습니다. DB 접속 주소에는 비밀번호가 들어 있어 노트북과 README에 적지 않습니다.
 - 청크 테이블 이름은 chunks이고, 표의 칸으로 쓰는 메타데이터는 company, doc_type, page 세 가지입니다.
 - doc_type 값은 "사업보고서"와 "공고" 두 가지이고, 공고 청크의 page는 0입니다.
 """
@@ -21,12 +21,12 @@ TABLE = "chunks"
 
 
 def _plain_url():
-    """.env 에서 SUPABASE_DB_URL 을 읽어 postgresql:// 로 시작하는 연결 문자열로 돌려줍니다. 끝에 붙은 ?sslmode=require 같은 옵션은 잘라 냅니다."""
+    """.env 에서 SUPABASE_DB_URL 을 읽어 postgresql:// 로 시작하는 DB 접속 주소로 돌려줍니다. 끝에 붙은 ?sslmode=require 같은 옵션은 잘라 냅니다."""
     load_dotenv(".env", override=True)
     url = os.getenv("SUPABASE_DB_URL")
     if not url:
-        raise ValueError(".env 파일에 SUPABASE_DB_URL=연결 문자열 한 줄을 적고 저장한 뒤 다시 실행합니다.")
-    url = url.split("?")[0]  # LangChain 접속 방식에 맞지 않는 연결 문자열 끝의 ? 뒤 옵션을 잘라 냅니다
+        raise ValueError(".env 파일에 SUPABASE_DB_URL=DB 접속 주소 한 줄을 적고 저장한 뒤 다시 실행합니다.")
+    url = url.split("?")[0]  # DB 접속 주소 끝의 ? 뒤 옵션은 LangChain 접속 방식에 맞지 않아 잘라 냅니다
     for prefix in ("postgresql+asyncpg://", "postgres://"):
         if url.startswith(prefix):
             url = "postgresql://" + url[len(prefix):]
